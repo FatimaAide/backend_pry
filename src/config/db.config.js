@@ -3,15 +3,15 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const poolPromise = mysql.createPool({
-  host: process.env.DB_HOST,         // Servidor MySQL
-  user: process.env.DB_USER,         // Usuario
-  password: process.env.DB_PASS,     // Contraseña
-  database: process.env.DB_NAME,     // Nombre BD
-  port: process.env.DB_PORT || 3306, // Puerto
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASS,
+  database: process.env.DB_NAME,
+  port: process.env.DB_PORT || 3306,
   waitForConnections: true,
-  connectionLimit: 10,               // Máx conexiones simultáneas
+  connectionLimit: 10,
   queueLimit: 0,
-  connectTimeout: 10000, // 10 segundos
+  connectTimeout: 10000,
 });
 
 poolPromise
@@ -24,4 +24,6 @@ poolPromise
     process.exit(1);
   });
 
+// Exportar como 'poolPromise' (existente) y también como 'db' (para compatibilidad)
 export { poolPromise };
+export const db = poolPromise;
